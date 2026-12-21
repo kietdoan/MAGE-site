@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MAGE learns EEG representations at three timescales. Explore the method, benchmark results, paper, and code.">
+  <title>MAGE · Multi-timescale EEG representations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Project navigation"><a class="brand" href="#top">MAGE</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></header>
+<main id="top">
+  <section class="hero">
+    <div><p class="label">NeurIPS 2026</p>
+      <h1>MAGE<br>Towards Generalizable Multi-timescale EEG Representations</h1>
+      <p class="authors">Tuan-Kiet Doan, Van-Chien Nguyen, Trung-Hieu Tran, Quang-Hung Pham, Ngoc-Son Vu, Huy Phan, Phi Le Nguyen, Duc-Han Le, Nikola Simidjievski, and Van-Tam Nguyen</p>
+      <div class="actions"><a href="https://arxiv.org/pdf/2611.09928">Read the paper (PDF)</a><a href="https://github.com/kietdoan/MAGE">View code ↗</a></div>
+    </div>
+    <figure><a href="architecture.png" aria-label="Open full-size MAGE architecture diagram"><img src="architecture.png" width="4339" height="2642" alt="MAGE pretraining pipeline showing multi-timescale tokenization, the shared encoder, and the aggregator."></a><figcaption>Figure 1 · MAGE pretraining pipeline <a href="architecture.png">Full size ↗</a></figcaption></figure>
+  </section>
+  <section class="section" id="abstract"><h2>Abstract</h2>
+    <div>
+      <p>Electroencephalography (EEG) data plays an important role in understanding human brain activity, with various major applications. While current approaches, which largely build on EEG foundation models, have demonstrated strong performance across datasets and tasks, they typically rely on a fixed temporal scale. This design choice limits their ability to capture characteristics of neural dynamic behavior, often spanning across multiple timescales, which are naturally captured in EEG recordings.</p>
+      <p>To address this limitation, we propose MAGE (Multi-timescale Adaptive Generalization for EEG), a foundation model that dynamically adapts to capture and integrate information across different timescales. Specifically, MAGE combines two key mechanisms: (i) a novel multi-timescale attention mechanism, capable of learning representations across multiple temporal scales and (ii) a trainable aggregation module, that dynamically identifies and adapts to the most informative timescale of the input signal.</p>
+    </div>
+  </section>
+  <section class="section" id="method"><h2>How MAGE reads EEG</h2>
+    <div><p><strong>3.1 · Tokenization.</strong> MAGE divides each EEG channel into windows of different lengths to capture brief fluctuations as well as slower rhythms. For each window, it encodes both the shape of the waveform and the frequencies it contains.</p>
+    <p><strong>3.2 · Attention.</strong> At each timescale, the encoder first learns how activity in one window relates to activity earlier or later in the same channel. It then examines how these patterns relate across electrodes.</p>
+    <p><strong>3.3 · Aggregation.</strong> The aggregator uses the waveform and its frequency content to decide how much weight to give each timescale. These weights guide how MAGE combines the outputs, so the contribution of each scale can vary from one EEG sample to the next.</p>
+    <a href="https://arxiv.org/pdf/2611.09928">Explore the architecture ↗</a></div>
+  </section>
+  <section class="section" id="results"><div><p class="label">Benchmarks</p><h2>Downstream results</h2></div>
+    <div><figure><a href="compare.png"><img src="compare.png" alt="Radar plot comparing MAGE, Medformer, LaBraM, EEGPT, CBraMod and CSBrain across seven EEG datasets."></a><figcaption>Balanced accuracy (%) <a href="compare.png">Full size ↗</a></figcaption></figure>
+      <p><a href="https://arxiv.org/pdf/2611.09928">All baselines and metrics in Table 1 ↗</a></p></div>
+  </section>
+  <section class="section" id="weights"><h2>Which timescales matter?</h2>
+    <div><figure><a href="weight.png"><img src="weight.png" alt="FACED and SHU-MI favor 250 ms patches. PhysioNet-MI and Sleep-EDFx put more weight on 1 s patches."></a><figcaption>Aggregator weights by dataset <a href="weight.png">Full size ↗</a></figcaption></figure>
+    <p>For each EEG sample, the aggregator outputs a weight for each timescale. The bars show these weights averaged by dataset. A higher bar means the aggregator gave that scale a larger share when combining the outputs.</p>
+    <p>The 250 ms scale receives about 60% of the weight on FACED. It also has the largest share on SHU-MI, where the other two scales contribute nearly equally. The 500 ms scale accounts for roughly a quarter to a third of the weight across all four datasets. The 1 s scale receives the largest share on PhysioNet-MI and Sleep-EDFx, at about 46% and 50%, respectively.</p>
+    </div>
+  </section>
+  <section class="section" id="citation"><h2>Citation</h2><div><pre><code>@misc{doan2026magegeneralizablemultitimescaleeeg,
+  title={MAGE: Towards Generalizable Multi-timescale EEG Representations},
+  author={Tuan-Kiet Doan and Van-Chien Nguyen and Trung-Hieu Tran and Quang-Hung Pham and Ngoc-Son Vu and Huy Phan and Phi Le Nguyen and Duc-Han Le and Nikola Simidjievski and Van-Tam Nguyen},
+  year={2026},
+  eprint={2611.09928},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2611.09928},
+}</code></pre></div></section>
+</main>
+</body>
+</html>
